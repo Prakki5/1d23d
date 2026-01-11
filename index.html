@@ -183,6 +183,7 @@ button.action {
     <button onclick="go('ai')">AI Assistant</button>
     <button onclick="go('community')">Community</button>
     <button onclick="go('resources')">Resources</button>
+    <button onclick="go('analytics')">Vercel Analytics</button>
     <button class="logout" onclick="logout()">Logout</button>
 </div>
 
@@ -330,6 +331,88 @@ placeholder="Ask your cybersecurity question..."></textarea>
 <section id="community" class="card">
 <h2>Community</h2>
 <p>Learn cybersecurity together in a safe environment.</p>
+</section>
+
+<section id="analytics" class="card">
+<h2>Getting Started with Vercel Web Analytics</h2>
+<p>This guide will help you get started with using Vercel Web Analytics on your project, showing you how to enable it, add the package to your project, deploy your app to Vercel, and view your data in the dashboard.</p>
+
+<h3>Prerequisites</h3>
+<ul>
+<li>A Vercel account. If you don't have one, you can <a href="https://vercel.com/signup" target="_blank">sign up for free</a>.</li>
+<li>A Vercel project. If you don't have one, you can <a href="https://vercel.com/new" target="_blank">create a new project</a>.</li>
+<li>The Vercel CLI installed. If you don't have it, you can install it using the following command:
+<pre><code>npm i vercel
+yarn i vercel
+pnpm i vercel
+bun i vercel</code></pre>
+</li>
+</ul>
+
+<h3>Enable Web Analytics in Vercel</h3>
+<p>On the Vercel dashboard, select your Project and then click the <strong>Analytics</strong> tab and click <strong>Enable</strong> from the dialog.</p>
+<p><strong>💡 Note:</strong> Enabling Web Analytics will add new routes (scoped at <code>/_vercel/insights/*</code>) after your next deployment.</p>
+
+<h3>Add @vercel/analytics to your project</h3>
+<p>Using the package manager of your choice, add the <code>@vercel/analytics</code> package to your project:</p>
+<pre><code>npm i @vercel/analytics
+yarn i @vercel/analytics
+pnpm i @vercel/analytics
+bun i @vercel/analytics</code></pre>
+
+<h3>Add the Analytics component to your app</h3>
+<p>The specific implementation depends on your framework:</p>
+<ul>
+<li><strong>Next.js (Pages):</strong> Add to <code>pages/_app.tsx</code></li>
+<li><strong>Next.js (App):</strong> Add to <code>app/layout.tsx</code></li>
+<li><strong>Remix:</strong> Add to <code>app/root.tsx</code></li>
+<li><strong>Vue/Nuxt:</strong> Add to your main app component</li>
+<li><strong>SvelteKit:</strong> Use <code>injectAnalytics</code> in your layout</li>
+<li><strong>Astro:</strong> Add to your base layout</li>
+<li><strong>React:</strong> Add to your App.tsx</li>
+<li><strong>HTML:</strong> Add script tag to your HTML files</li>
+</ul>
+
+<p>For Next.js App Router, add to <code>app/layout.tsx</code>:</p>
+<pre><code>import { Analytics } from "@vercel/analytics/next";
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;head&gt;
+        &lt;title&gt;My App&lt;/title&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        {children}
+        &lt;Analytics /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+<h3>Deploy your app to Vercel</h3>
+<p>Deploy your app using the following command:</p>
+<pre><code>vercel deploy</code></pre>
+<p>If you haven't already, we also recommend <a href="https://vercel.com/docs/git" target="_blank">connecting your project's Git repository</a>, which will enable Vercel to deploy your latest commits to main without terminal commands.</p>
+<p>Once your app is deployed, it will start tracking visitors and page views.</p>
+<p><strong>💡 Note:</strong> If everything is set up properly, you should be able to see a Fetch/XHR request in your browser's Network tab from <code>/_vercel/insights/view</code> when you visit any page.</p>
+
+<h3>View your data in the dashboard</h3>
+<p>Once your app is deployed, and users have visited your site, you can view your data in the dashboard.</p>
+<p>To do so, go to your dashboard, select your project, and click the <strong>Analytics</strong> tab.</p>
+<p>After a few days of visitors, you'll be able to start exploring your data by viewing and filtering the panels.</p>
+<p>Users on Pro and Enterprise plans can also add custom events to their data to track user interactions such as button clicks, form submissions, or purchases.</p>
+
+<h3>Learn more</h3>
+<ul>
+<li><a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank">Privacy and compliance standards</a></li>
+<li><a href="https://vercel.com/docs/analytics/package" target="_blank">@vercel/analytics package documentation</a></li>
+<li><a href="https://vercel.com/docs/analytics/custom-events" target="_blank">Custom events</a></li>
+<li><a href="https://vercel.com/docs/analytics/filtering" target="_blank">Filtering data</a></li>
+<li><a href="https://vercel.com/docs/analytics/limits-and-pricing" target="_blank">Pricing and limits</a></li>
+<li><a href="https://vercel.com/docs/analytics/troubleshooting" target="_blank">Troubleshooting</a></li>
+</ul>
+
 </section>
 
 <section id="resources" class="card">
